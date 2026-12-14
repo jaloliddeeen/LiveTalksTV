@@ -12,7 +12,6 @@ struct HomeView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Start wonderful events")
                             .font(.title)
