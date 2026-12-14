@@ -8,18 +8,13 @@
 import SwiftUI
 
 struct MeetingsView: View {
-    @State private var selectedTab: Tab = .upcoming
-    
-    enum Tab: String, CaseIterable {
-        case upcoming = "Upcoming"
-        case past  = "Past"
-    }
+    @State private var viewModel = MeetingsViewModel()
     
     var body: some View {
         NavigationStack {
             VStack (spacing: 0) {
-                Picker("Meetings tab", selection: $selectedTab) {
-                    ForEach(Tab.allCases, id: \.self) { tab in
+                Picker("Meetings tab", selection: $viewModel.selectedTab) {
+                    ForEach(MeetingsViewModel.Tab.allCases) { tab in
                         Text(tab.rawValue).tag(tab)
                     }
                 }
@@ -29,10 +24,14 @@ struct MeetingsView: View {
                 
                 ScrollView {
                     LazyVStack(spacing: 16){
-                        ForEach(Meeting.mockData.filter { $0.isLive }) { meeting in
-                            MeetingCardView(meeting: meeting)
+                        ForEach(viewModel.displayedMeetings) { meeting in
+                            NavigationLink(destination: LiveStreamView()) {
+                                MeetingCardView(meeting: meeting)
+                            }
+                            .buttonStyle(.plain)
                         }
                     }
+                    .padding(.horizontal)
                     .padding(.vertical, 8)
                 }
             }

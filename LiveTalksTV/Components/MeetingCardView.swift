@@ -9,75 +9,68 @@ import SwiftUI
 
 struct MeetingCardView: View {
     let meeting: Meeting
-    
+
     var body: some View {
         HStack(alignment: .top, spacing: 16) {
-            ZStack(alignment: .bottomLeading) {
-                Image(meeting.imageName)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 80, height: 120)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                
-                Color.black.opacity(0.3)
-                    .frame(width: 80, height: 120)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                
-                Image(systemName: "play.circle.fill")
-                    .resizable()
-                    .frame(width: 24, height: 24)
-                    .foregroundColor(.white)
-                    .offset(x: 28, y: -44)
-                
-                if meeting.isLive {
-                    Text("Live")
-                        .font(.caption)
-                        .fontWeight(.bold)
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.red)
-                        .cornerRadius(4)
-                        .padding(6)                 }
-            }
-            
+            thumbnailView
+
             VStack(alignment: .leading, spacing: 4) {
                 Text(meeting.title)
-                    .font(.headline)
-                    .fontWeight(.bold)
+                    .font(.headline.bold())
                     .lineLimit(2)
-                    .foregroundColor(.primary)
-                
-                HStack(spacing: 4) {
-                    Image(systemName: "calendar")
-                    Text(meeting.dateString)
-                }
-                .font(.body)
-                .foregroundColor(.gray)
-                
-                HStack(spacing: 4) {
-                    Image(systemName: "mic")
-                    Text(meeting.speaker)
-                }
-                .font(.body)
-                .foregroundColor(.gray)
-                
+                    .foregroundStyle(.primary)
+
+                Label(meeting.dateString, systemImage: "calendar")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                Label(meeting.speaker, systemImage: "mic")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
                 Text(meeting.isLive ? "Join now →" : "Watch now →")
-                    .font(.body)
-                    .fontWeight(.bold)
-                    .foregroundColor(.blue)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Color.appBlue)
                     .padding(.top, 4)
             }
-            
-            Spacer()
+
+            Spacer(minLength: 0)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
-        .background (
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(.secondary.opacity(0.3), lineWidth: 1)
         )
-        .padding(.horizontal)
+    }
+
+    private var thumbnailView: some View {
+        ZStack(alignment: .bottomLeading) {
+            ZStack {
+                Image(meeting.imageName)
+                    .resizable()
+                    .scaledToFill()
+
+                Color.black.opacity(0.3)
+
+                Image(systemName: "play.circle.fill")
+                    .font(.system(size: 24))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 80, height: 120)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+            if meeting.isLive {
+                Text("Live")
+                    .font(.caption.bold())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(.red)
+                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                    .padding(6)
+            }
+        }
     }
 }
 
@@ -85,9 +78,8 @@ struct MeetingCardView: View {
     ScrollView {
         VStack(spacing: 16) {
             MeetingCardView(meeting: Meeting.mockData[0])
-            
             MeetingCardView(meeting: Meeting.mockData[1])
         }
-        .padding(.vertical)
+        .padding()
     }
 }
