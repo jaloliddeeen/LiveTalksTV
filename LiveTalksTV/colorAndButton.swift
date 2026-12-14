@@ -10,6 +10,8 @@ import SwiftUI
 extension Color {
     static let appGreen = Color(red: 92/255, green: 175/255, blue: 89/255)
     
+    static let appBlue = Color(red: 0/255, green: 122/255, blue: 255/255)
+    
     static let appTextFieldBackground = Color(red: 242/255, green: 242/255, blue: 247/255)
     static let appTextFieldPlaceholder = Color(red: 174/255, green: 174/255, blue: 178/255)
 }

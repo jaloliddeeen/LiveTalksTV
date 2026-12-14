@@ -9,7 +9,23 @@ import SwiftUI
 
 struct MainTabView: View {
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+            
+            MeetingsView()
+                .tabItem {
+                    Label("Meetings", systemImage: "video.fill")
+                }
+            
+            MoreView()
+                .tabItem {
+                    Label("More", systemImage: "square.grid.2x2.fill")
+                }
+        }
+        .accentColor(.primary)
     }
 }
 

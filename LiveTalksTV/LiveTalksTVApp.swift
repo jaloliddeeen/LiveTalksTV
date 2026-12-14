@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct LiveTalksTVApp: App {
+    @State private var isSplashFinished = false
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if isSplashFinished {
+                MainTabView()
+            } else {
+                SplashScreenView()
+            }
         }
     }
 }

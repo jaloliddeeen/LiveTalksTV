@@ -8,8 +8,36 @@
 import SwiftUI
 
 struct MeetingsView: View {
+    @State private var selectedTab: Tab = .upcoming
+    
+    enum Tab: String, CaseIterable {
+        case upcoming = "Upcoming"
+        case past  = "Past"
+    }
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            VStack (spacing: 0) {
+                Picker("Meetings tab", selection: $selectedTab) {
+                    ForEach(Tab.allCases, id: \.self) { tab in
+                        Text(tab.rawValue).tag(tab)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal)
+                .padding(.bottom, 16)
+                
+                ScrollView {
+                    LazyVStack(spacing: 16){
+                        ForEach(Meeting.mockData.filter { $0.isLive }) { meeting in
+                            MeetingCardView(meeting: meeting)
+                        }
+                    }
+                    .padding(.vertical, 8)
+                }
+            }
+            .navigationTitle("Meetings")
+        }
     }
 }
 
