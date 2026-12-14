@@ -1,0 +1,31 @@
+//
+//  HomeViewModel.swift
+//  LiveTalksTV
+//
+//  Created by Jaloliddin Esonboyev on 14/12/2026.
+//
+
+import Foundation
+import Observation
+
+@MainActor
+@Observable
+final class HomeViewModel {
+    let heroTitle = "Start wonderful events"
+    let heroSubtitle = "LiveTalks.TV provides a collaboration space where individuals, hybrid teams, and remote teams can come together, brainstorm, and learn."
+    let heroImageName = "illustration"
+
+    private(set) var ongoingMeetings: [Meeting] = []
+
+    init(meetings: [Meeting] = Meeting.mockData) {
+        loadOngoingMeetings(from: meetings)
+    }
+
+    func loadOngoingMeetings(from meetings: [Meeting] = Meeting.mockData) {
+        ongoingMeetings = meetings.filter { $0.isLive }
+    }
+
+    func startNewMeeting() {
+        // Hook up new meeting creation or navigation state here
+    }
+}
