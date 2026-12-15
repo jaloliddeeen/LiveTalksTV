@@ -38,10 +38,12 @@ struct MeetingCardView: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
+        
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(.secondary.opacity(0.3), lineWidth: 1)
+                .fill(Color(uiColor: .secondarySystemGroupedBackground)) // or .fill(.white)
         )
+        
     }
 
     private var thumbnailView: some View {

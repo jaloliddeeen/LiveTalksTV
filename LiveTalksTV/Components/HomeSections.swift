@@ -31,18 +31,17 @@ struct HomeHeroSection: View {
                 .resizable()
                 .scaledToFit()
                 .frame(maxWidth: .infinity)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .padding(.horizontal)
 
-            Button(action: onStartMeeting) {
-                Label("Start new meeting", systemImage: "video.fill")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 50)
-                    .background(Color.appGreen)
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            }
+            PrimaryActionButton(
+                title: "Start new meeting",
+                systemImage: "video.fill",
+                backgroundColor: .appGreen,
+                action: onStartMeeting
+            )
             .padding(.horizontal)
+
         }
     }
 }
@@ -56,7 +55,7 @@ struct OngoingMeetingsSection: View {
                 .font(.title2.bold())
                 .padding(.horizontal)
 
-            LazyVStack(spacing: 16) {
+            LazyVStack(spacing: 8) {
                 ForEach(meetings) { meeting in
                     NavigationLink(destination: LiveStreamView()) {
                         MeetingCardView(meeting: meeting)

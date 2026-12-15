@@ -12,17 +12,21 @@ struct HomeView: View {
     
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    HomeHeroSection(
-                        title: viewModel.heroTitle,
-                        subtitle: viewModel.heroSubtitle,
-                        imageName: viewModel.heroImageName,
-                        onStartMeeting: viewModel.startNewMeeting
-                    )
-                    OngoingMeetingsSection(meetings: viewModel.ongoingMeetings)
+            ZStack {
+                Color(uiColor: .systemGroupedBackground)
+                    .ignoresSafeArea()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 24) {
+                        HomeHeroSection(
+                            title: viewModel.heroTitle,
+                            subtitle: viewModel.heroSubtitle,
+                            imageName: viewModel.heroImageName,
+                            onStartMeeting: viewModel.startNewMeeting
+                        )
+                        OngoingMeetingsSection(meetings: viewModel.ongoingMeetings)
+                    }
+                    .padding(.bottom, 40)
                 }
-                .padding(.bottom, 40)
             }
         }
     }
