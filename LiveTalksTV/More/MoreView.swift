@@ -61,6 +61,7 @@ struct MoreView: View {
                 .listItemTint(.appBlue)
             }
             .navigationTitle("More")
+            .listSectionSpacing(.compact)
         }
     }
 }
