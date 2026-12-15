@@ -28,13 +28,13 @@ final class LiveStreamViewModel {
     let overflowCount = 28
 
     let mainSpeakerName = "Zlatan I."
-    let mainSpeakerImage = "pic3"
+    let mainSpeakerImage = "pic6"
 
     let gridParticipants: [StreamParticipant] = [
         StreamParticipant(name: "John", imageName: "pic1"),
         StreamParticipant(name: "Mesut", imageName: "pic5"),
         StreamParticipant(name: "Karim", imageName: "pic4"),
-        StreamParticipant(name: "Selena", imageName: "pic3"),
+        StreamParticipant(name: "Mour", imageName: "pic3"),
         StreamParticipant(name: "Edward", imageName: "pic2")
     ]
 
