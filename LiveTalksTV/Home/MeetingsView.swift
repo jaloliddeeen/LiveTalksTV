@@ -29,7 +29,7 @@ struct MeetingsView: View {
                     ScrollView {
                         LazyVStack(spacing: 8) {
                             ForEach(viewModel.displayedMeetings) { meeting in
-                                NavigationLink(destination: LiveStreamView()) {
+                                NavigationLink(value: meeting) {
                                     MeetingCardView(meeting: meeting)
                                 }
                                 .buttonStyle(.plain)
@@ -38,6 +38,10 @@ struct MeetingsView: View {
                         .padding(.horizontal)
                         .padding(.vertical, 8)
                     }
+                    .navigationDestination(for: Meeting.self) { _ in
+                        LiveStreamView()
+                    }
+
                 }
             }
             .navigationTitle("Meetings")

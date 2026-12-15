@@ -49,9 +49,8 @@ struct LiveStreamView: View {
                 )
                 .padding(.horizontal)
                 .padding(.vertical, 12)
-                .background(darkGrayColor)
+                .background(darkGrayColor.ignoresSafeArea(edges: .top))
             }
-            
             .safeAreaInset(edge: .bottom) {
                 BottomParticipantRowView(
                     avatars: viewModel.bottomAvatars,
@@ -60,8 +59,9 @@ struct LiveStreamView: View {
                 )
                 .padding(.horizontal)
                 .padding(.vertical)
-                .background(darkGrayColor)
+                .background(darkGrayColor.ignoresSafeArea(edges: .bottom))
             }
+
             
         }
         .alert("Are you sure you want to leave?", isPresented: $viewModel.showLeaveAlert) {
@@ -80,7 +80,7 @@ struct LiveStreamView: View {
                 .presentationDetents([.medium, .large])
                 .preferredColorScheme(.dark)
         }
-        .navigationBarHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
     }
 }

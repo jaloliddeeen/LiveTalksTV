@@ -14,6 +14,7 @@
 		488A97F730D0F91D002CA648 /* LiveStreamViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97F630D0F91D002CA648 /* LiveStreamViewModel.swift */; };
 		488A97F930D0F943002CA648 /* LiveStreamComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97F830D0F943002CA648 /* LiveStreamComponents.swift */; };
 		488A97FB30D0FF0E002CA648 /* PrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97FA30D0FF0E002CA648 /* PrimaryButton.swift */; };
+		488A97FD30D113D5002CA648 /* InviteMembersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */; };
 		48D5F63A303A3C330018502A /* LiveTalksTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F639303A3C330018502A /* LiveTalksTVApp.swift */; };
 		48D5F63C303A3C330018502A /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F63B303A3C330018502A /* SplashScreenView.swift */; };
 		48D5F63E303A3C340018502A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48D5F63D303A3C340018502A /* Assets.xcassets */; };
@@ -38,6 +39,7 @@
 		488A97F630D0F91D002CA648 /* LiveStreamViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStreamViewModel.swift; sourceTree = "<group>"; };
 		488A97F830D0F943002CA648 /* LiveStreamComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStreamComponents.swift; sourceTree = "<group>"; };
 		488A97FA30D0FF0E002CA648 /* PrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryButton.swift; sourceTree = "<group>"; };
+		488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteMembersViewModel.swift; sourceTree = "<group>"; };
 		48D5F636303A3C330018502A /* LiveTalksTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveTalksTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		48D5F639303A3C330018502A /* LiveTalksTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTalksTVApp.swift; sourceTree = "<group>"; };
 		48D5F63B303A3C330018502A /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 				488A97F030D04812002CA648 /* HomeViewModel.swift */,
 				488A97F430D04CD9002CA648 /* MeetingsViewModel.swift */,
 				488A97F630D0F91D002CA648 /* LiveStreamViewModel.swift */,
+				488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -241,6 +244,7 @@
 				48D5F654303AE94B0018502A /* MeetingCardView.swift in Sources */,
 				48D5F65A303EF1590018502A /* LiveEndedView.swift in Sources */,
 				488A97F730D0F91D002CA648 /* LiveStreamViewModel.swift in Sources */,
+				488A97FD30D113D5002CA648 /* InviteMembersViewModel.swift in Sources */,
 				488A97E930D044A2002CA648 /* SplashScreenViewModel.swift in Sources */,
 				48D5F64E303AE6600018502A /* MeetingsView.swift in Sources */,
 				48D5F63C303A3C330018502A /* SplashScreenView.swift in Sources */,

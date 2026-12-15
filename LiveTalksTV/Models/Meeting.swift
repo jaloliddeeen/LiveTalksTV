@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Meeting: Identifiable {
+struct Meeting: Identifiable, Hashable {
     let id = UUID()
     let title: String
     let dateString: String

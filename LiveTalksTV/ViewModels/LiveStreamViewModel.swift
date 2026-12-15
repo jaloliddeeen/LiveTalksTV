@@ -27,7 +27,7 @@ final class LiveStreamViewModel {
     let participantCount = 32
     let overflowCount = 28
 
-    let mainSpeakerName = "Zlatan Ibrahimovic"
+    let mainSpeakerName = "Zlatan I."
     let mainSpeakerImage = "pic3"
 
     let gridParticipants: [StreamParticipant] = [

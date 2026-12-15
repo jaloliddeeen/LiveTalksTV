@@ -8,15 +8,17 @@
 import SwiftUI
 
 struct InviteMembersSheet: View {
+    @State private var viewModel = InviteMembersViewModel()
+    
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    InviteRow(name: "Jane Cooper", email: "jessica.hanson@example.com", isInvited: false)
-                    InviteRow(name: "Arlene McCoy", email: "georgia.young@example.com", isInvited: false)
-                    InviteRow(name: "Eleanor Pena", email: "nathan.roberts@example.com", isInvited: false)
-                    InviteRow(name: "Robert Fox", email: "dolores.cham@example.com", isInvited: true)
-                    InviteRow(name: "Leslie Alexander", email: "debbie.baker@example.com", isInvited: true)
+                    ForEach(viewModel.members) { member in
+                        InviteRow(member: member) {
+                            viewModel.toggleInvite(for: member.id)
+                        }
+                    }
                 }
                 .listSectionSeparator(.hidden)
             }
@@ -25,10 +27,11 @@ struct InviteMembersSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {} ) {
+                    Button(action: viewModel.addMember) {
                         Image(systemName: "person.badge.plus")
                             .foregroundColor(.white)
                     }
+                    .accessibilityLabel("Add member")
                 }
             }
         }
@@ -36,34 +39,39 @@ struct InviteMembersSheet: View {
 }
 
 struct InviteRow: View {
-    var name: String
-    var email: String
-    var isInvited: Bool
+    let member: InviteMember
+    let onToggleInvite: () -> Void
     
     var body: some View {
         HStack(spacing: 12) {
             Circle()
                 .fill(Color.blue.opacity(0.5))
                 .frame(width: 40, height: 40)
-                .overlay(Text(String(name.prefix(1))).foregroundColor(.white))
+                .overlay {
+                    Text(member.initial)
+                        .font(.subheadline.weight(.semibold))
+                                                .foregroundStyle(.white)
+                }
+                .accessibilityHidden(true)
             
             VStack(alignment: .leading, spacing: 2) {
-                Text(name)
+                Text(member.name)
                     .font(.headline)
                     .foregroundColor(.white)
-                Text(email)
+                Text(member.email)
                     .font(.body)
                     .foregroundColor(.gray)
             }
             
-            Spacer()
+            Spacer(minLength: 0)
             
-            Button(action: {} ) {
-                Image(systemName: isInvited ? "person.crop.circle.badge.xmark" : "person.crop.circle.badge.checkmark")
-                    .foregroundColor(isInvited ? .red : .green)
+            Button(action: onToggleInvite) {
+                Image(systemName: member.isInvited ? "person.crop.circle.badge.xmark" : "person.crop.circle.badge.checkmark")
+                    .foregroundStyle(member.isInvited ? .red : .green)
                     .font(.title3)
             }
-            .buttonStyle(BorderlessButtonStyle())
+            .buttonStyle(.borderless)
+            .accessibilityLabel(member.isInvited ? "Remove invite for \(member.name)" : "Invite \(member.name)")
         }
         .padding(.vertical, 4)
         .listRowBackground(Color.clear)
@@ -71,5 +79,6 @@ struct InviteRow: View {
 }
 
 #Preview {
-    LiveStreamView()
+    InviteMembersSheet()
+        .preferredColorScheme(.dark)
 }
