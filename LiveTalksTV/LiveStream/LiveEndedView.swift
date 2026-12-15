@@ -9,21 +9,22 @@ import SwiftUI
 
 struct LiveEndedView: View {
     @Environment(\.dismiss) var dismiss
+    @State private var viewModel = LiveEndedViewModel()
     
     var body: some View {
         VStack(spacing: 0) {
-            Image("illustration1")
+            Image(viewModel.illustrationName)
                 .resizable()
                 .scaledToFit()
                 .frame(maxHeight: 180)
                 .padding(.top, 24)
             
             VStack(spacing: 6) {
-                Text("Live stream was ended")
+                Text(viewModel.title)
                     .font(.title2.bold())
                     .foregroundColor(.primary)
                 
-                Text("Live stream ended at 18:03")
+                Text(viewModel.endedAtSubtitle)
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -33,26 +34,20 @@ struct LiveEndedView: View {
             Spacer()
             
             Form {
-                Section(header: Text("Events stats")) {
-                    StatRow(title: "Duration:", value: "18:23 min")
-                    StatRow(title: "Max participants:", value: "84")
-                    StatRow(title: "Guests on stage:", value: "23")
-                    StatRow(title: "Video recording", value: "On")
+                Section(viewModel.sectionTitle) {
+                    ForEach(viewModel.stats) { stat in
+                        StatRow(title: stat.title, value: stat.value)
+                    }
                 }
             }
             .scrollContentBackground(.hidden)
             
-            Button(action: {
-                dismiss()
-            }) {
-                Text("Back to home")
-                    .font(.body.weight(.semibold))
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 52)
-                    .background(Color.black)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            }
+            PrimaryActionButton(
+                title: "Back to home",
+                backgroundColor: .black,
+                foregroundColor: .white,
+                action: { dismiss() }
+            )
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
