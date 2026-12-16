@@ -16,6 +16,8 @@ final class HomeViewModel {
     let heroImageName = "illustration"
 
     private(set) var ongoingMeetings: [Meeting] = []
+    var channels: [Channel] = Channel.mockData
+    private(set) var interestingTopics: [InterestingTopic] = InterestingTopic.mockData
 
     init(meetings: [Meeting] = Meeting.mockData) {
         loadOngoingMeetings(from: meetings)
@@ -25,7 +27,21 @@ final class HomeViewModel {
         ongoingMeetings = meetings.filter { $0.isLive }
     }
 
+    func toggleChannelSubscription(for channelID: Channel.ID) {
+        guard let index = channels.firstIndex(where: { $0.id == channelID }) else { return }
+        channels[index].isSubscribed.toggle()
+    }
+
     func startNewMeeting() {
-        // Hook up new meeting creation or navigation state here
+        //
+    }
+
+    func seeAllChannels() {
+        //
+    }
+
+    func seeAllTopics() {
+        //
     }
 }
+

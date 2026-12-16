@@ -151,22 +151,22 @@ struct TopicCard: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(topic.title)
-                    .font(.subheadline.bold())
+                    .font(.headline.bold())
                     .lineLimit(1)
                     .foregroundStyle(.primary)
 
                 Label(topic.dateString, systemImage: "calendar")
-                    .font(.caption)
+                    .font(.subheadline)
                     .lineLimit(1)
                     .foregroundStyle(.secondary)
 
                 Label(topic.speaker, systemImage: "mic")
-                    .font(.caption)
+                    .font(.subheadline)
                     .lineLimit(1)
                     .foregroundStyle(.secondary)
 
                 Text("Check now →")
-                    .font(.caption.bold())
+                    .font(.subheadline.bold())
                     .foregroundStyle(Color.appBlue)
                     .padding(.top, 4)
             }
@@ -180,35 +180,96 @@ struct TopicCard: View {
     }
 }
 
+///////////////////////////////////
 
-#Preview("Discovery Cards") {
-    ScrollView {
-        VStack(alignment: .leading, spacing: 24) {
-            VStack(alignment: .leading, spacing: 12) {
-                SeeAllView(title: "Explore channels", onAction: {})
+struct ExploreChannelsSection: View {
+    let channels: [Channel]
+    let onSeeAll: () -> Void
+    let onToggleSubscribe: (Channel.ID) -> Void
 
-                VStack(spacing: 12) {
-                    ChannelCard(channel: Channel.mockData[0], onToggleSubscribe: {})
-                    ChannelCard(channel: Channel.mockData[1], onToggleSubscribe: {})
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SeeAllView(title: "Explore channels", onAction: onSeeAll)
+
+            LazyVStack(spacing: 12) {
+                ForEach(channels) { channel in
+                    ChannelCard(channel: channel) {
+                        onToggleSubscribe(channel.id)
+                    }
+                }
+            }
+            .padding(.horizontal)
+        }
+    }
+}
+
+struct InterestingTopicsSection: View {
+    let topics: [InterestingTopic]
+    let onSeeAll: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SeeAllView(title: "Interesting topics", onAction: onSeeAll)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 12) {
+                    ForEach(topics) { topic in
+                        NavigationLink(destination: LiveStreamView()) {
+                            TopicCard(topic: topic)
+                        }
+                        .buttonStyle(.plain)
+                    }
                 }
                 .padding(.horizontal)
             }
+        }
+    }
+}
 
-            VStack(alignment: .leading, spacing: 12) {
-                SeeAllView(title: "Interesting topics", onAction: {})
 
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(InterestingTopic.mockData) { topic in
-                            TopicCard(topic: topic)
+#Preview("Home Sections") {
+    NavigationStack {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 24) {
+                HomeHeroSection(
+                    title: "Start wonderful events",
+                    subtitle: "LiveTalks.TV provides a collaboration space where individuals, hybrid teams, and remote teams can come together, brainstorm, and learn.",
+                    imageName: "illustration",
+                    onStartMeeting: {}
+                )
+
+                OngoingMeetingsSection(
+                    meetings: Meeting.mockData.filter { $0.isLive }
+                )
+
+                VStack(alignment: .leading, spacing: 12) {
+                    SeeAllView(title: "Explore channels", onAction: {})
+
+                    VStack(spacing: 12) {
+                        ForEach(Channel.mockData) { channel in
+                            ChannelCard(channel: channel, onToggleSubscribe: {})
                         }
                     }
                     .padding(.horizontal)
                 }
+
+                VStack(alignment: .leading, spacing: 12) {
+                    SeeAllView(title: "Interesting topics", onAction: {})
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(InterestingTopic.mockData) { topic in
+                                TopicCard(topic: topic)
+                            }
+                        }
+                        .padding(.horizontal)
+                    }
+                }
             }
+            .padding(.bottom, 24)
         }
-        .padding(.vertical)
+        .background(Color(uiColor: .systemGroupedBackground))
     }
-    .background(Color(uiColor: .systemGroupedBackground))
 }
+
 

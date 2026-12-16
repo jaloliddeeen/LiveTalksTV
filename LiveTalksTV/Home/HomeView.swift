@@ -15,15 +15,28 @@ struct HomeView: View {
             ZStack {
                 Color(uiColor: .systemGroupedBackground)
                     .ignoresSafeArea()
+                
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 32) {
                         HomeHeroSection(
                             title: viewModel.heroTitle,
                             subtitle: viewModel.heroSubtitle,
                             imageName: viewModel.heroImageName,
                             onStartMeeting: viewModel.startNewMeeting
                         )
+                        
                         OngoingMeetingsSection(meetings: viewModel.ongoingMeetings)
+                        
+                        ExploreChannelsSection(
+                            channels: viewModel.channels,
+                            onSeeAll: viewModel.seeAllChannels,
+                            onToggleSubscribe: viewModel.toggleChannelSubscription
+                        )
+                        
+                        InterestingTopicsSection(
+                            topics: viewModel.interestingTopics,
+                            onSeeAll: viewModel.seeAllTopics
+                        )
                     }
                     .padding(.bottom, 40)
                 }
