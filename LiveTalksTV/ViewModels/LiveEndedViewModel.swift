@@ -17,7 +17,7 @@ struct EventStat: Identifiable, Hashable {
 @MainActor
 @Observable
 final class LiveEndedViewModel {
-    let illustrationName = "illustration1"
+    let illustrationName = "live_ended"
     let title = "Live stream was ended"
     let endedAtSubtitle = "Live stream ended at 18:03"
     let sectionTitle = "Events stats"

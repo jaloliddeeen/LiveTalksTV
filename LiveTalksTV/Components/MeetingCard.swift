@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct MeetingCardView: View {
+struct MeetingCard: View {
     let meeting: Meeting
 
     var body: some View {
@@ -41,7 +41,7 @@ struct MeetingCardView: View {
         
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color(uiColor: .secondarySystemGroupedBackground)) // or .fill(.white)
+                .fill(Color(uiColor: .secondarySystemGroupedBackground))
         )
         
     }
@@ -79,8 +79,8 @@ struct MeetingCardView: View {
 #Preview {
     ScrollView {
         VStack(spacing: 16) {
-            MeetingCardView(meeting: Meeting.mockData[0])
-            MeetingCardView(meeting: Meeting.mockData[1])
+            MeetingCard(meeting: Meeting.mockData[0])
+            MeetingCard(meeting: Meeting.mockData[1])
         }
         .padding()
     }

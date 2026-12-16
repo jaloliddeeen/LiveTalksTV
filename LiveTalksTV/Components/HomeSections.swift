@@ -58,7 +58,7 @@ struct OngoingMeetingsSection: View {
             LazyVStack(spacing: 8) {
                 ForEach(meetings) { meeting in
                     NavigationLink(destination: LiveStreamView()) {
-                        MeetingCardView(meeting: meeting)
+                        MeetingCard(meeting: meeting)
                     }
                     .buttonStyle(.plain)
                 }
@@ -67,3 +67,148 @@ struct OngoingMeetingsSection: View {
         }
     }
 }
+
+
+struct SeeAllView: View {
+    let title: String
+    var actionTitle: String? = "See all"
+    var onAction: (() -> Void)? = nil
+    
+    var body: some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(title)
+                .font(.title2.bold())
+                .foregroundStyle(.primary)
+            
+            Spacer(minLength: 8)
+            
+            if let actionTitle, let onAction {
+                Button(actionTitle, action: onAction)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(.blue)
+            }
+        }
+        .padding(.horizontal)
+    }
+}
+
+struct ChannelCard: View {
+    let channel: Channel
+    let onToggleSubscribe: () -> Void
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(channel.imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 80, height: 110)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            
+            VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(channel.title)
+                        .font(.headline.bold())
+                        .lineLimit(1)
+                        .foregroundStyle(.primary)
+                    
+                    Label(channel.meetingsCountText, systemImage: "video")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                
+                VStack {
+                    Button(action: onToggleSubscribe) {
+                        Text(channel.isSubscribed ? "Subscribed" : "Subscribe now")
+                            .font(.subheadline.weight(.semibold))
+                            .italic(channel.isSubscribed)
+                            .foregroundStyle(channel.isSubscribed ? Color.appGreen : Color.appBlue)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(uiColor: .secondarySystemGroupedBackground))
+        )
+    }
+}
+
+struct TopicCard: View {
+    let topic: InterestingTopic
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(topic.imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 148, height: 96)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(topic.title)
+                    .font(.subheadline.bold())
+                    .lineLimit(1)
+                    .foregroundStyle(.primary)
+
+                Label(topic.dateString, systemImage: "calendar")
+                    .font(.caption)
+                    .lineLimit(1)
+                    .foregroundStyle(.secondary)
+
+                Label(topic.speaker, systemImage: "mic")
+                    .font(.caption)
+                    .lineLimit(1)
+                    .foregroundStyle(.secondary)
+
+                Text("Check now →")
+                    .font(.caption.bold())
+                    .foregroundStyle(Color.appBlue)
+                    .padding(.top, 4)
+            }
+        }
+        .padding(10)
+        .frame(width: 168, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .fill(Color(uiColor: .secondarySystemGroupedBackground))
+        )
+    }
+}
+
+
+#Preview("Discovery Cards") {
+    ScrollView {
+        VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 12) {
+                SeeAllView(title: "Explore channels", onAction: {})
+
+                VStack(spacing: 12) {
+                    ChannelCard(channel: Channel.mockData[0], onToggleSubscribe: {})
+                    ChannelCard(channel: Channel.mockData[1], onToggleSubscribe: {})
+                }
+                .padding(.horizontal)
+            }
+
+            VStack(alignment: .leading, spacing: 12) {
+                SeeAllView(title: "Interesting topics", onAction: {})
+
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(InterestingTopic.mockData) { topic in
+                            TopicCard(topic: topic)
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+            }
+        }
+        .padding(.vertical)
+    }
+    .background(Color(uiColor: .systemGroupedBackground))
+}
+

@@ -44,7 +44,7 @@ struct LiveEndedView: View {
             
             PrimaryActionButton(
                 title: "Back to home",
-                backgroundColor: .black,
+                backgroundColor: .appGreen,
                 foregroundColor: .white,
                 action: { dismiss() }
             )

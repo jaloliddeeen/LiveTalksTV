@@ -30,7 +30,7 @@ struct MeetingsView: View {
                         LazyVStack(spacing: 8) {
                             ForEach(viewModel.displayedMeetings) { meeting in
                                 NavigationLink(value: meeting) {
-                                    MeetingCardView(meeting: meeting)
+                                    MeetingCard(meeting: meeting)
                                 }
                                 .buttonStyle(.plain)
                             }

@@ -26,7 +26,7 @@
 		48D5F64E303AE6600018502A /* MeetingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F64D303AE6600018502A /* MeetingsView.swift */; };
 		48D5F650303AE6690018502A /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F64F303AE6690018502A /* MoreView.swift */; };
 		48D5F652303AE7AD0018502A /* Meeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F651303AE7AD0018502A /* Meeting.swift */; };
-		48D5F654303AE94B0018502A /* MeetingCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F653303AE94B0018502A /* MeetingCardView.swift */; };
+		48D5F654303AE94B0018502A /* MeetingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F653303AE94B0018502A /* MeetingCard.swift */; };
 		48D5F656303D8A390018502A /* LiveStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F655303D8A390018502A /* LiveStreamView.swift */; };
 		48D5F658303D8E380018502A /* InviteMembersSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F657303D8E380018502A /* InviteMembersSheet.swift */; };
 		48D5F65A303EF1590018502A /* LiveEndedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F659303EF1590018502A /* LiveEndedView.swift */; };
@@ -53,7 +53,7 @@
 		48D5F64D303AE6600018502A /* MeetingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingsView.swift; sourceTree = "<group>"; };
 		48D5F64F303AE6690018502A /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
 		48D5F651303AE7AD0018502A /* Meeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meeting.swift; sourceTree = "<group>"; };
-		48D5F653303AE94B0018502A /* MeetingCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingCardView.swift; sourceTree = "<group>"; };
+		48D5F653303AE94B0018502A /* MeetingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeetingCard.swift; sourceTree = "<group>"; };
 		48D5F655303D8A390018502A /* LiveStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveStreamView.swift; sourceTree = "<group>"; };
 		48D5F657303D8E380018502A /* InviteMembersSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteMembersSheet.swift; sourceTree = "<group>"; };
 		48D5F659303EF1590018502A /* LiveEndedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEndedView.swift; sourceTree = "<group>"; };
@@ -95,7 +95,7 @@
 		488A97EC30D0451C002CA648 /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				48D5F653303AE94B0018502A /* MeetingCardView.swift */,
+				48D5F653303AE94B0018502A /* MeetingCard.swift */,
 				488A97F230D0484E002CA648 /* HomeSections.swift */,
 				488A97F830D0F943002CA648 /* LiveStreamComponents.swift */,
 				488A97FA30D0FF0E002CA648 /* PrimaryActionButton.swift */,
@@ -244,7 +244,7 @@
 			files = (
 				48D5F650303AE6690018502A /* MoreView.swift in Sources */,
 				48D5F658303D8E380018502A /* InviteMembersSheet.swift in Sources */,
-				48D5F654303AE94B0018502A /* MeetingCardView.swift in Sources */,
+				48D5F654303AE94B0018502A /* MeetingCard.swift in Sources */,
 				48D5F65A303EF1590018502A /* LiveEndedView.swift in Sources */,
 				488A97F730D0F91D002CA648 /* LiveStreamViewModel.swift in Sources */,
 				488A97FD30D113D5002CA648 /* InviteMembersViewModel.swift in Sources */,
