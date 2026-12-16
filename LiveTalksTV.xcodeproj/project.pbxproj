@@ -16,6 +16,8 @@
 		488A97FB30D0FF0E002CA648 /* PrimaryActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97FA30D0FF0E002CA648 /* PrimaryActionButton.swift */; };
 		488A97FD30D113D5002CA648 /* InviteMembersViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */; };
 		488A97FF30D11A0B002CA648 /* LiveEndedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A97FE30D11A0B002CA648 /* LiveEndedViewModel.swift */; };
+		488A980330D2D5DD002CA648 /* StartMeetingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A980230D2D5DD002CA648 /* StartMeetingViewModel.swift */; };
+		488A980530D2DB1F002CA648 /* StartMeetingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488A980430D2DB1F002CA648 /* StartMeetingView.swift */; };
 		48D5F63A303A3C330018502A /* LiveTalksTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F639303A3C330018502A /* LiveTalksTVApp.swift */; };
 		48D5F63C303A3C330018502A /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48D5F63B303A3C330018502A /* SplashScreenView.swift */; };
 		48D5F63E303A3C340018502A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 48D5F63D303A3C340018502A /* Assets.xcassets */; };
@@ -42,6 +44,8 @@
 		488A97FA30D0FF0E002CA648 /* PrimaryActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryActionButton.swift; sourceTree = "<group>"; };
 		488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteMembersViewModel.swift; sourceTree = "<group>"; };
 		488A97FE30D11A0B002CA648 /* LiveEndedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEndedViewModel.swift; sourceTree = "<group>"; };
+		488A980230D2D5DD002CA648 /* StartMeetingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartMeetingViewModel.swift; sourceTree = "<group>"; };
+		488A980430D2DB1F002CA648 /* StartMeetingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartMeetingView.swift; sourceTree = "<group>"; };
 		48D5F636303A3C330018502A /* LiveTalksTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LiveTalksTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		48D5F639303A3C330018502A /* LiveTalksTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTalksTVApp.swift; sourceTree = "<group>"; };
 		48D5F63B303A3C330018502A /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
@@ -85,6 +89,7 @@
 				488A97E830D044A2002CA648 /* SplashScreenViewModel.swift */,
 				488A97F030D04812002CA648 /* HomeViewModel.swift */,
 				488A97F430D04CD9002CA648 /* MeetingsViewModel.swift */,
+				488A980230D2D5DD002CA648 /* StartMeetingViewModel.swift */,
 				488A97F630D0F91D002CA648 /* LiveStreamViewModel.swift */,
 				488A97FC30D113D5002CA648 /* InviteMembersViewModel.swift */,
 				488A97FE30D11A0B002CA648 /* LiveEndedViewModel.swift */,
@@ -117,6 +122,7 @@
 		488A97EE30D0456E002CA648 /* LiveStream */ = {
 			isa = PBXGroup;
 			children = (
+				488A980430D2DB1F002CA648 /* StartMeetingView.swift */,
 				48D5F655303D8A390018502A /* LiveStreamView.swift */,
 				48D5F657303D8E380018502A /* InviteMembersSheet.swift */,
 				48D5F659303EF1590018502A /* LiveEndedView.swift */,
@@ -253,6 +259,8 @@
 				48D5F63C303A3C330018502A /* SplashScreenView.swift in Sources */,
 				488A97FF30D11A0B002CA648 /* LiveEndedViewModel.swift in Sources */,
 				488A97F330D0484E002CA648 /* HomeComponents.swift in Sources */,
+				488A980330D2D5DD002CA648 /* StartMeetingViewModel.swift in Sources */,
+				488A980530D2DB1F002CA648 /* StartMeetingView.swift in Sources */,
 				488A97F930D0F943002CA648 /* LiveStreamComponents.swift in Sources */,
 				48D5F656303D8A390018502A /* LiveStreamView.swift in Sources */,
 				48D5F63A303A3C330018502A /* LiveTalksTVApp.swift in Sources */,
