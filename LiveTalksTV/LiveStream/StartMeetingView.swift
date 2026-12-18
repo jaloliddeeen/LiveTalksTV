@@ -19,9 +19,11 @@ struct StartMeetingView: View {
             mediaDevicesSection
             copyLinkSection
         }
-        .listSectionSpacing(.compact)
         .navigationTitle("Start new meeting")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar)
+        .listSectionSpacing(.compact)
+        .contentMargins(.top, 0, for: .scrollContent)
         .safeAreaInset(edge: .bottom) {
             PrimaryActionButton(
                 title: "Start new meeting",
@@ -100,7 +102,7 @@ struct StartMeetingView: View {
                 }
             }
             .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            .listRowInsets(EdgeInsets(top: 2, leading: 0, bottom: 4, trailing: 0))
         }
     }
     

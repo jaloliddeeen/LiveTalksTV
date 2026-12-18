@@ -9,6 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
+    @Binding var isStartMeetingPresented: Bool
     
     var body: some View {
         NavigationStack {
@@ -41,13 +42,28 @@ struct HomeView: View {
                     .padding(.bottom, 40)
                 }
             }
-            .navigationDestination(isPresented: $viewModel.showStartMeeting) {
-                StartMeetingView()
+            .fullScreenCover(isPresented: $viewModel.showStartMeeting) {
+                NavigationStack {
+                    StartMeetingView()
+                        .toolbar {
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button {
+                                    viewModel.showStartMeeting = false
+                                } label: {
+                                    Image(systemName: "chevron.left")
+                                }
+                            }
+                        }
+                }
+            }
+
+            .onChange(of: viewModel.showStartMeeting) { _, isPresented in
+                isStartMeetingPresented = isPresented
             }
         }
     }
 }
 
 #Preview {
-    HomeView()
+    HomeView(isStartMeetingPresented: .constant(false))
 }
