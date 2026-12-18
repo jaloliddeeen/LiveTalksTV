@@ -32,8 +32,10 @@ final class HomeViewModel {
         channels[index].isSubscribed.toggle()
     }
 
+    var showStartMeeting: Bool = false
+
     func startNewMeeting() {
-        //
+        showStartMeeting = true
     }
 
     func seeAllChannels() {

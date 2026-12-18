@@ -41,6 +41,9 @@ struct HomeView: View {
                     .padding(.bottom, 40)
                 }
             }
+            .navigationDestination(isPresented: $viewModel.showStartMeeting) {
+                StartMeetingView()
+            }
         }
     }
 }

@@ -19,6 +19,7 @@ struct StartMeetingView: View {
             mediaDevicesSection
             copyLinkSection
         }
+        .listSectionSpacing(.compact)
         .navigationTitle("Start new meeting")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
@@ -43,36 +44,27 @@ struct StartMeetingView: View {
     }
     
     private var photoUploadSection: some View {
-        Section {
+        let selectedImage = viewModel.selectedImage
+
+        return Section {
             PhotosPicker(
                 selection: $viewModel.selectedPhotoItem,
                 matching: .images,
                 photoLibrary: .shared()
             ) {
-                if let selectedImage = viewModel.selectedImage {
-                    ZStack(alignment: .topTrailing) {
-                        selectedImage
-                            .resizable()
-                            .scaledToFill()
-                            .frame(height: 150)
-                            .frame(maxWidth: .infinity)
-                            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        
-                        Button(action: viewModel.removeSelectedPhoto) {
-                            Image(systemName: "xmark.circle.fill")
-                                .font(.title2)
-                                .foregroundStyle(.white, .black.opacity(0.6))
-                                .padding(8)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Remove photo")
-                    }
+                if let selectedImage {
+                    selectedImage
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 150)
+                        .frame(maxWidth: .infinity)
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 } else {
                     VStack(spacing: 8) {
                         Image(systemName: "icloud.and.arrow.up")
                             .font(.title2)
                             .foregroundStyle(.secondary)
-                        
+
                         HStack(spacing: 4) {
                             Text("Photo upload")
                                 .foregroundStyle(.primary)
@@ -80,21 +72,33 @@ struct StartMeetingView: View {
                                 .foregroundStyle(.secondary)
                         }
                         .font(.subheadline.weight(.medium))
-                        
-                        Text("Max size: 4 MB")
-                            .font(.subheadline)
+
+                        Text("Max size: 4.0 MB")
+                            .font(.caption)
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
+                    .padding(.vertical, 16)
                     .overlay {
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .strokeBorder(style: StrokeStyle(lineWidth: 1, dash: [5]))
                             .foregroundStyle(.secondary.opacity(0.4))
                     }
                 }
             }
             .buttonStyle(.plain)
+            .overlay(alignment: .topTrailing) {
+                if selectedImage != nil {
+                    Button(action: viewModel.removeSelectedPhoto) {
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.title2)
+                            .foregroundStyle(.white, .black.opacity(0.6))
+                            .padding(8)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Remove photo")
+                }
+            }
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
         }
@@ -130,25 +134,6 @@ struct StartMeetingView: View {
                 }
             }
             .tint(Color.appGreen)
-            
-            Toggle(isOn: $viewModel.isScheduled.animation()) {
-                Label {
-                    Text("Schedule live stream")
-                } icon: {
-                    Image(systemName: "calendar")
-                        .foregroundStyle(Color.appBlue)
-                }
-            }
-            .tint(Color.appGreen)
-            
-            if viewModel.isScheduled {
-                DatePicker(
-                    "Date & Time",
-                    selection: $viewModel.scheduledDate,
-                    in: Date.now...,
-                    displayedComponents: [.date, .hourAndMinute]
-                )
-            }
         }
     }
     
@@ -179,11 +164,14 @@ struct StartMeetingView: View {
     private var copyLinkSection: some View {
         Section {
             Button(action: viewModel.copyMeetingURL) {
-                Label(
-                    viewModel.isLinkCopied ? "Link copied" : "Copy link",
-                    systemImage: viewModel.isLinkCopied ? "checkmark" : "doc.on.doc"
-                )
-                .font(.body.weight(.medium))
+                HStack(spacing: 8) {
+                    Image(systemName: viewModel.isLinkCopied ? "checkmark" : "doc.on.doc")
+                        .font(.subheadline.weight(.medium))
+                        .imageScale(.medium)
+
+                    Text(viewModel.isLinkCopied ? "Link copied" : "Copy link")
+                        .font(.body.weight(.medium))
+                }
                 .foregroundStyle(viewModel.isLinkCopied ? Color.appGreen : .primary)
                 .frame(maxWidth: .infinity, alignment: .center)
             }
