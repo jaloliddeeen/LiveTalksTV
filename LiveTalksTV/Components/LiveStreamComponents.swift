@@ -10,21 +10,9 @@ import SwiftUI
 struct LiveStreamHeaderView: View {
     let title: String
     let participantCountText: String
-    let onBack: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 44, height: 44)
-                    .background(.white.opacity(0.1))
-                    .clipShape(Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Back")
-
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .font(.headline)

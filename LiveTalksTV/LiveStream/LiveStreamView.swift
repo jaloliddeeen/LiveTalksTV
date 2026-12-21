@@ -45,7 +45,6 @@ struct LiveStreamView: View {
                 LiveStreamHeaderView(
                     title: viewModel.roomTitle,
                     participantCountText: viewModel.participantCountText,
-                    onBack: { dismiss() }
                 )
                 .padding(.horizontal)
                 .padding(.vertical, 12)
@@ -80,6 +79,7 @@ struct LiveStreamView: View {
                 .presentationDetents([.medium, .large])
                 .preferredColorScheme(.dark)
         }
+        .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
     }
