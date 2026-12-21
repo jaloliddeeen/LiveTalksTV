@@ -106,40 +106,44 @@ struct HostLiveRoomView: View {
     }
 
     private var videoStage: some View {
-        ZStack(alignment: .bottom) {
-            ZStack(alignment: .topLeading) {
-                if viewModel.isCameraEnabled {
-                    Image(viewModel.mainSpeakerImage)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else {
-                    Color(uiColor: .secondarySystemBackground)
-                        .overlay {
-                            VStack(spacing: 10) {
-                                Image(systemName: "video.slash.fill")
-                                    .font(.largeTitle)
-                                    .foregroundStyle(.secondary)
-                                Text("Camera is off")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(.secondary)
-                            }
+        GeometryReader { proxy in
+            ZStack(alignment: .bottom) {
+                ZStack(alignment: .topLeading) {
+                    Color(white: 0.14)
+
+                    if viewModel.isCameraEnabled {
+                        Image(viewModel.mainSpeakerImage)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                            .clipped()
+                    } else {
+                        VStack(spacing: 10) {
+                            Image(systemName: "video.slash.fill")
+                                .font(.largeTitle)
+                                .foregroundStyle(.white.opacity(0.65))
+                            Text("Camera is off")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.white.opacity(0.65))
                         }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+
+                    Text(viewModel.mainSpeakerName)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(.black.opacity(0.55), in: Capsule())
+                        .padding(14)
                 }
+                .frame(width: proxy.size.width, height: proxy.size.height)
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .animation(nil, value: viewModel.isCameraEnabled)
 
-                Text(viewModel.mainSpeakerName)
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(.black.opacity(0.45), in: Capsule())
-                    .padding(14)
+                controlDock
+                    .padding(.bottom, 22)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-
-            controlDock
-                .padding(.bottom, 22)
         }
     }
 
@@ -171,6 +175,7 @@ struct HostLiveRoomView: View {
         }
     }
 
+
     private var inviteOthersButton: some View {
         Button {
             viewModel.showInviteSheet = true
@@ -197,6 +202,7 @@ private struct CircleControlButton: View {
     let systemImage: String
     let fillColor: Color
     let iconColor: Color
+    var borderColor: Color = .clear
     let accessibilityLabel: String
     let action: () -> Void
 
@@ -207,11 +213,16 @@ private struct CircleControlButton: View {
                 .foregroundStyle(iconColor)
                 .frame(width: 60, height: 60)
                 .background(fillColor, in: Circle())
+                .overlay {
+                    Circle()
+                        .stroke(borderColor, lineWidth: 1)
+                }
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
     }
 }
+
 
 #Preview {
     NavigationStack {
