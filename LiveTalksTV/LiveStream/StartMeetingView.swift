@@ -41,7 +41,11 @@ struct StartMeetingView: View {
             }
         }
         .navigationDestination(isPresented: $viewModel.navigateToLiveStream) {
-            LiveStreamView()
+            HostLiveRoomView(
+                topic: viewModel.topic,
+                startWithMic: viewModel.startWithMic,
+                startWithCamera: viewModel.startWithCamera
+            )
         }
     }
     

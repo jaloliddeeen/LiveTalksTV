@@ -32,19 +32,27 @@ struct HostLiveRoomView: View {
         ZStack {
             Color.black
                 .ignoresSafeArea()
-
-            VStack(spacing: 12) {
-                headerBar
-
-                videoStage
-                    .padding(.horizontal, 12)
-
-                inviteOthersButton
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 8)
-            }
+            
+            videoStage
+                .padding(.horizontal, 12)
+                .padding(.bottom, 8)
+                .safeAreaInset(edge: .top) {
+                    headerBar
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .background(darkGrayColor.ignoresSafeArea(edges: .top))
+                }
+            
+                .safeAreaInset(edge: .bottom) {
+                    inviteOthersButton
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .background(darkGrayColor.ignoresSafeArea(edges: .bottom))
+                }
         }
+        .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .tabBar)
         .confirmationDialog(
             "End live stream?",
             isPresented: $viewModel.showLeaveAlert,
@@ -57,6 +65,8 @@ struct HostLiveRoomView: View {
         }
         .sheet(isPresented: $viewModel.showInviteSheet) {
             InviteMembersSheet()
+                .presentationDetents([.medium, .large])
+                .preferredColorScheme(.dark)
         }
         .fullScreenCover(
             isPresented: $viewModel.showEndedView,
@@ -93,8 +103,6 @@ struct HostLiveRoomView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Room settings")
         }
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
     }
 
     private var videoStage: some View {
