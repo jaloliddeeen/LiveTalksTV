@@ -53,10 +53,6 @@ struct MoreView: View {
                     NavigationLink(destination: Text("About us")) {
                         Label("About us", systemImage: "info.circle")
                     }
-                    
-                    NavigationLink(destination: Text("Plans")) {
-                        Label("Plans", systemImage: "checkmark.circle")
-                    }
                 }
                 .listItemTint(.appBlue)
             }
